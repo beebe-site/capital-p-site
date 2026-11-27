@@ -19,12 +19,16 @@ export function makeProjectDetail(data) {
               <a class="detail-action raised-btn" href="${data.vimeo}" target="_blank" rel="noopener noreferrer">
                 <span>WATCH ON VIMEO</span>${externalArrowGlyph()}
               </a>
-              <button type="button" class="detail-action raised-btn" data-copy>${COPY_LABEL}</button>
+              ${data.password ? `<button type="button" class="detail-action raised-btn" data-copy>${COPY_LABEL}</button>` : ""}
             </div>
-            <div class="detail-password-row">
+            ${
+              data.password
+                ? `<div class="detail-password-row">
               <div class="detail-password-label">PASSWORD</div>
               <div class="detail-password-value">${data.password}</div>
-            </div>
+            </div>`
+                : ""
+            }
           </div>
         </div>
       `;
@@ -32,6 +36,7 @@ export function makeProjectDetail(data) {
 
     mount(pane) {
       const btn = pane.querySelector("[data-copy]");
+      if (!btn) return null;
       let timer = null;
       btn.addEventListener("click", () => {
         copyToClipboard(data.password, () => {

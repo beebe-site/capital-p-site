@@ -62,7 +62,6 @@ export const PROJECTS = {
     alt: "Make Sense",
     description: "narrative horror drama set in the high-stakes culinary world, played at prestigious oscar-qualifying film festivals",
     vimeo: "https://vimeo.com/1079519579?share=copy",
-    password: "bringalow",
     copyKey: "sense",
   },
   "wk-marriage": {
